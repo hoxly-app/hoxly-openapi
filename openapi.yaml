@@ -3910,10 +3910,6 @@ components:
           type: number
         default_tax_rate:
           type: number
-        buffet:
-          anyOf:
-            - $ref: "#/components/schemas/BuffetConfig"
-            - type: "null"
         created_at:
           type: string
         updated_at:
@@ -4111,76 +4107,6 @@ components:
         - tax_rate
         - created_at
         - updated_at
-    BuffetConfig:
-      type: object
-      properties:
-        enabled:
-          type: boolean
-        rates:
-          type: array
-          items:
-            $ref: "#/components/schemas/BuffetRate"
-        itemsPerRound:
-          type:
-            - number
-            - "null"
-        minutesBetweenRounds:
-          type:
-            - number
-            - "null"
-        maxMinutes:
-          type:
-            - number
-            - "null"
-        paidSectionIds:
-          type: array
-          items:
-            type: string
-        supplements:
-          type: object
-          additionalProperties:
-            type: number
-        taxRate:
-          type:
-            - number
-            - "null"
-      required:
-        - enabled
-        - rates
-        - itemsPerRound
-        - minutesBetweenRounds
-        - maxMinutes
-        - paidSectionIds
-        - supplements
-        - taxRate
-    BuffetRate:
-      type: object
-      properties:
-        id:
-          type: string
-        name:
-          type: string
-        price:
-          type: number
-        days:
-          type: array
-          items:
-            type: number
-        from:
-          type:
-            - string
-            - "null"
-        to:
-          type:
-            - string
-            - "null"
-      required:
-        - id
-        - name
-        - price
-        - days
-        - from
-        - to
     Menu:
       type: object
       properties:
@@ -4224,10 +4150,6 @@ components:
           type: number
         default_tax_rate:
           type: number
-        buffet:
-          anyOf:
-            - $ref: "#/components/schemas/BuffetConfig"
-            - type: "null"
         created_at:
           type: string
         updated_at:
@@ -4355,10 +4277,6 @@ components:
           type:
             - string
             - "null"
-        charge:
-          type:
-            - string
-            - "null"
       required:
         - id
         - number
@@ -4388,7 +4306,6 @@ components:
         - createdByName
         - firedCourse
         - servedAt
-        - charge
     OrderLine:
       type: object
       properties:
@@ -4430,12 +4347,6 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/OrderLineVoid"
-        buffet:
-          type: string
-          enum:
-            - included
-            - paid
-            - supplement
         course:
           type: number
       required:
