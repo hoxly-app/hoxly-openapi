@@ -1,0 +1,14 @@
+{
+  "name": "hoxly-openapi",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "lint": "redocly lint openapi.yaml",
+    "generate": "node sdk/generate.mjs"
+  },
+  "devDependencies": {
+    "@redocly/cli": "2.76.0",
+    "yaml": "2.9.1"
+  }
+}

@@ -1,0 +1,27 @@
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Zero warnings: Redocly exits 0 on warnings, so count them.
+      - run: npx redocly lint openapi.yaml --format=summary 2>&1 | tee lint.txt; ! grep -qiE "warning|error" lint.txt
+      # The generators must run on the spec as it is (es.json complete, every tag titled).
+      - run: |
+          mkdir -p /tmp/web
+          node sdk/generate.mjs web /tmp/web
+          node sdk/generate.mjs llms /tmp/web
