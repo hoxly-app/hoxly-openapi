@@ -6,7 +6,7 @@
 // sections whose text has none.
 
 /** Display order of the tags; a tag the spec adds must be added here too. */
-export const TAG_ORDER = ["me", "organization", "locations", "menus", "tables", "orders", "invoices", "cash", "reports", "reviews", "shifts", "time_off", "time_entries"];
+export const TAG_ORDER = ["me", "organization", "locations", "menus", "tables", "orders", "reports", "reviews"];
 
 export const TAG_TITLES = {
   me: { en: "The key", es: "La clave" },
@@ -15,13 +15,8 @@ export const TAG_TITLES = {
   menus: { en: "Menus", es: "Cartas" },
   tables: { en: "Tables", es: "Mesas" },
   orders: { en: "Orders", es: "Pedidos" },
-  invoices: { en: "Invoices", es: "Facturas" },
-  cash: { en: "Cash", es: "Caja" },
   reports: { en: "Reports", es: "Informes" },
   reviews: { en: "Private feedback", es: "Opiniones privadas" },
-  shifts: { en: "Shifts", es: "Turnos" },
-  time_off: { en: "Time off", es: "Ausencias" },
-  time_entries: { en: "Time clock", es: "Fichajes" },
 };
 
 export const PLAN_NAMES = {
@@ -71,7 +66,7 @@ export const SAMPLES = {
     label: "cURL",
     code: `curl -X POST {base}/orders \\\n  -H "Authorization: Bearer hxk_…" \\\n  -H "Idempotency-Key: table-12-2026-11-27-2130" \\\n  -H "Content-Type: application/json" \\\n  -d @order.json`,
   },
-  pagination: { label: "cURL", code: `curl "{base}/invoices?from=2026-11-01&to=2026-11-30&page=2" \\\n  -H "Authorization: Bearer hxk_…"` },
+  pagination: { label: "cURL", code: `curl "{base}/reports/orders?from=2026-11-01&to=2026-11-30&page=2" \\\n  -H "Authorization: Bearer hxk_…"` },
   "rate-limits": { label: "429", code: `{\n  "error": {\n    "code": "RATE_LIMITED",\n    "message": "Demasiadas peticiones. Espera un momento."\n  }\n}` },
   "ai-agents-mcp": {
     label: "JSON",
@@ -79,6 +74,6 @@ export const SAMPLES = {
   },
   cli: {
     label: "shell",
-    code: `hoxly login\nhoxly orders list\nhoxly orders update-status <id> --status ready\nhoxly invoices export --from 2026-11-01 --to 2026-11-30 > invoices.csv`,
+    code: `hoxly login\nhoxly orders list\nhoxly orders update-status <id> --status ready\nhoxly reports orders-export --from 2026-11-01 --to 2026-11-30 > orders.csv`,
   },
 };

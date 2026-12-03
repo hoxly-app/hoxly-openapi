@@ -22,7 +22,7 @@ function index(m) {
   return [
     `# Hoxly API`,
     ``,
-    `> Hoxly runs restaurants and bars: QR and NFC cards on the tables, digital menus, ordering, kitchen display, POS, invoices, private feedback and staff shifts. Its API gives integrations, scripts and AI agents the same data as the dashboard. Base URL ${m.server}.`,
+    `> Hoxly runs restaurants and bars: QR and NFC cards on the tables, digital menus, ordering, kitchen display, POS integrations and private feedback. Its API gives integrations, scripts and AI agents the same data as the dashboard. Base URL ${m.server}.`,
     ``,
     `Every request carries an API key (\`Authorization: Bearer hxk_…\`), created in the dashboard under Settings › API. Keys are read-only unless created with write access, and only work at api.hoxly.app. The MCP server for AI assistants is at \`${mcp(m)}\`, with the same key.`,
     ``,
