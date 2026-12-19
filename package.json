@@ -8,7 +8,7 @@
     "generate": "node sdk/generate.mjs"
   },
   "devDependencies": {
-    "@redocly/cli": "2.76.0",
+    "@redocly/cli": "2.91.0",
     "yaml": "2.9.1"
   }
 }
